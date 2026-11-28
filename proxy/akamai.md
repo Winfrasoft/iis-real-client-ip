@@ -27,7 +27,7 @@ Both headers are trivially forgeable, so **restrict your origin to the addresses
 
 Akamai's mechanism for this is **Site Shield**, which its documentation describes as leveraging "a defined set of IP subnet ranges to route traffic to the origin", so that allowlisting those ranges at the perimeter "helps prevent attackers from bypassing cloud-based defenses and directly targeting the application origin". Site Shield Stable CIDRs uses larger, more static blocks so the firewall ACL needs updating less often.
 
-Whatever reads the header on the IIS side should validate against the same set rather than trusting any sender. Locking the origin down and validating the chain are complementary: the first stops the connection, the second stops a bad value being believed if one gets through.
+Whatever reads the header on the IIS side should validate the chain rather than trusting any sender. Site Shield CIDRs suit the origin firewall; a trust list that takes individual addresses only, as X-Forwarded-For for IIS does, needs the specific Akamai addresses that connect to you instead. Locking the origin down and validating the chain are complementary: the first stops the connection, the second stops a bad value being believed if one gets through.
 
 ## If Akamai is not the only hop
 

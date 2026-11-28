@@ -1,6 +1,6 @@
 # Imperva Cloud WAF in front of IIS
 
-**Short answer.** Imperva's Customer Setup Checklist says that by default Imperva inserts the original client IP into two request headers, `X-Forwarded-For` and `Incap-Client-IP`. IIS reads neither, and its `c-ip` field is filled from the TCP connection, so it records an Imperva address. Log the header as a column to see the visitor, as below, or use something that validates the header against Imperva's published ranges to put the visitor into `c-ip` itself.
+**Short answer.** Imperva's Customer Setup Checklist says that by default Imperva inserts the original client IP into two request headers, `X-Forwarded-For` and `Incap-Client-IP`. IIS reads neither, and its `c-ip` field is filled from the TCP connection, so it records an Imperva address. Log the header as a column to see the visitor, as below, or use something that validates the header to put the visitor into `c-ip` itself. Imperva's published ranges suit the firewall in front of your origin; a tool whose trust list takes individual addresses only, such as X-Forwarded-For for IIS, needs the specific Imperva addresses that connect to you, not the whole range.
 
 ## Check what actually arrives
 

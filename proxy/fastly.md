@@ -1,6 +1,6 @@
 # Fastly in front of IIS
 
-**Short answer.** Fastly's X-Forwarded-For reference says an existing value is preserved, so Fastly appends to the chain and anything the caller sent stays at the left. Fastly also documents a proprietary `Fastly-Client-IP` header, which its page says is not protected from modification at the edge. IIS reads neither, and `c-ip` records a Fastly address. Log the header as a column to see the visitor, as below, or validate the chain against Fastly's published ranges to correct `c-ip` itself.
+**Short answer.** Fastly's X-Forwarded-For reference says an existing value is preserved, so Fastly appends to the chain and anything the caller sent stays at the left. Fastly also documents a proprietary `Fastly-Client-IP` header, which its page says is not protected from modification at the edge. IIS reads neither, and `c-ip` records a Fastly address. Log the header as a column to see the visitor, as below, or use something that validates the chain to correct `c-ip` itself. Fastly's published ranges suit the firewall in front of your origin; a tool whose trust list takes individual addresses only, such as X-Forwarded-For for IIS, needs the specific Fastly addresses that connect to you, not the whole range.
 
 ## Check what actually arrives
 

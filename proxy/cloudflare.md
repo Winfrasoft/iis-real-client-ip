@@ -18,7 +18,7 @@ Because these headers are trivially forgeable, **restrict your origin to Cloudfl
 
 Cloudflare publish their ranges at <https://www.cloudflare.com/ips/>. Enforce them at the firewall, or with IIS IP Address and Domain Restrictions, or by using Cloudflare Tunnel so the origin has no public address at all.
 
-Whatever reads the header on the IIS side should also validate against those ranges rather than trusting any sender. Locking the origin down and validating the chain are complementary; the first stops the connection, the second stops a bad value being believed if one gets through.
+Whatever reads the header on the IIS side should also validate the chain rather than trusting any sender. Be careful with ranges here: a tool that accepts CIDR can use Cloudflare's published ranges, but one whose trust list takes individual addresses only, such as X-Forwarded-For for IIS, cannot trust all of Cloudflare and needs the specific edge addresses that connect to your origin. Locking the origin down and validating the chain are complementary; the first stops the connection, the second stops a bad value being believed if one gets through.
 
 ## A caution on IP ranges
 

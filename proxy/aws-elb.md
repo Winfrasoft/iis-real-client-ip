@@ -26,7 +26,7 @@ Note the defaults differ by target type and how the NLB was created, so confirm 
 
 Use the load balancer's **private** addresses, the ones in your VPC subnets, not the public-facing address. That is what IIS sees as the connection peer.
 
-ALB addresses are not static; they move within the subnets assigned to the load balancer. Trusting the relevant VPC subnet CIDR is usually more robust than listing individual addresses, which will eventually go stale.
+ALB addresses are not static; they move within the subnets assigned to the load balancer. If your trust mechanism accepts CIDR, trusting the subnet range is more robust than listing addresses, which will eventually go stale. If it takes individual addresses only, as X-Forwarded-For for IIS does, list each address that appears as the connection peer in the IIS log and revisit the list as the load balancer scales.
 
 ## Then fix the IIS side
 

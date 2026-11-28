@@ -29,7 +29,7 @@ Both services are reachable only over the public internet unless you restrict th
 
 ## Trust list
 
-Use the address range IIS actually sees as the connection peer: the Application Gateway subnet, or the Front Door backend range. As with AWS, a subnet CIDR ages better than individual addresses.
+Use the addresses IIS actually sees as the connection peer: the Application Gateway instances, or the Front Door backend addresses. If your trust mechanism accepts CIDR, a subnet range ages better than individual addresses; if it takes individual addresses only, as X-Forwarded-For for IIS does, list each address and revisit the list as the service scales.
 
 ## Then fix the IIS side
 
